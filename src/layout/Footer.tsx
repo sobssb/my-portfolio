@@ -12,7 +12,7 @@ const Footer = () => {
   const { navList } = NavLinkContent();
   const lineRef = useRef(null);
   const container = useRef<HTMLDivElement>(undefined as any);
-  const footlink = useRef<HTMLDivElement>(undefined as any);
+  // const footlink = useRef<HTMLDivElement>(undefined as any);
 
   const nameRef = useElementSize<HTMLDivElement>({
     minSize: 24,
@@ -28,7 +28,7 @@ const Footer = () => {
         scrollTrigger: {
           trigger: lineRef.current,
           start: "top 90%",
-          end: "bottom top",
+          end: "bottom 60%",
           // markers: true,
           scrub: true,
         },
@@ -39,19 +39,19 @@ const Footer = () => {
         opacity: 0,
         stagger: 0.05,
         ease: "power4",
-      })
-        .from(".navlink", {
-          y: "-100",
-          opacity: 0,
-          stagger: 0.05,
-          ease: "power4",
-        })
-        .from(footlink.current, {
-          // y: "200",
-          opacity: 0,
-          stagger: 0.05,
-          ease: "power4",
-        });
+      }).from(".navlink", {
+        y: "-100",
+        opacity: 0,
+        stagger: 0.05,
+        ease: "power4",
+      });
+
+      /* gsap.timeline().from(footlink.current, {
+        // y: "200",
+        opacity: 0,
+        stagger: 0.05,
+        ease: "power4",
+      }); */
     },
     { scope: container },
   );
@@ -100,7 +100,7 @@ const Footer = () => {
       </section>
 
       <section
-        ref={footlink}
+        // ref={footlink}
         className="mb-8 flex flex-row justify-between items-center w-full gap-2 mt-20"
       >
         <div>&copy;SOB {date}</div>
